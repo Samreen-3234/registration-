@@ -1,84 +1,21 @@
-import React,{use State}from "react"; function Simple Form()
-{ const [form Data, set Form Data] = use State({ name: "", email: "",
-password:""
-});
+print("===== STUDENT REGISTRATION FORM =====")
 
+name = input("Enter your name: ")
+age = input("Enter your age: ")
+gender = input("Enter your gender: ")
+email = input("Enter your email: ")
+phone = input("Enter your phone number: ")
+address = input("Enter your address: ")
+course = input("Enter your course: ")
 
-const [submitted Data, set Submitted Data] = use State(null);
+print("\n===== REGISTRATION DETAILS =====")
+print("Name:", name)
+print("Age:", age)
+print("Gender:", gender)
+print("Email:", email)
+print("Phone:", phone)
+print("Address:", address)
+print("Course:", course)
 
+print("\nRegistration Successful!")
 
-//handle input changes function handle Change(e){
-const {name, value} =e.target; set Form Data (prev => ({
-...prev,
-//keep existing values
- 
-
-
-
-[name]:value	//update changed field
-}));
-}
-
-
-// handle form submission function handle Submit(e){ e.prevent Default();
-
-if (! form Data.name || !form Data. email ||!form Data. password) { alert("Please fill in all fields!");
-return;
-}
-
-
-set Submitted Data (form Data);
-set Form Data({name:"",email:"",password:""});
-}
-return (
-<div style= {{maxWidth:400, margin:"20pxauto"}}>
-<h2>User Registration Form</h2>
-<form on Submit={handle Submit}>
-<label>Name:
-<br/>
-<input type="text"name="name"value={formData.name} on Change={handle Change}required
- 
-
-
-
-/>
-</label>
-<br/><br/>
-
-
-<label>Email:
-<br/>
-<input type="email"
-name="email" value={form Data.email}
-on Change={handle Change} required
-/>
-</label>
-<br/><br/>
-
-
-<label>Password:
-<br/>
-<input type="password"
-name="password" value={form Data.password}
-on Change={handle Change} required
-/>
-</label>
-<br/><br/>
-<button type="submit">Submit</button>
- 
-
-
-
-</form>
-{submitted Data&& (
-<div style={{marginTop:20}}>
-<h3>Form Data Submitted:</h3>
-<p>{JSON.stringify(submitted Data,null,2)}</p>
-</div>
-)}
-</div>
-);
-}
-
-
-export default 
